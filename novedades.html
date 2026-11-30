@@ -1,0 +1,520 @@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Novedades · Reclamos CLH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="css/novedades.css" />
+      <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body class="has-shell" data-modulo="modulo4">
+    <script src="js/permisos.js"></script>
+    <div class="app-shell">
+      <!-- ── BARRA LATERAL ── -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m8 12 3 3 5-6"/></svg></span>
+          <div>
+            <div class="brand-name">STEV</div>
+            <div class="brand-sub">Control System</div>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Panel Principal</span></a>
+        <a href="validar_lpn.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7.5 6v12M11 6v12M14.5 6v12M18 6v12M20.5 6v12"/></svg><span>Validar LPN</span></a>
+        <a href="guias.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Registro de Guías</span></a>
+        <a href="buscar_guia.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar Guía</span></a>
+        <a href="auditoria.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="m9 14 2 2 4-4"/></svg><span>Historial de Guías</span></a>
+        <a href="novedades.html" class="nav-item active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.3 2.6 17.6A2 2 0 0 0 4.3 20.6h15.4a2 2 0 0 0 1.7-3l-7.7-13.3a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 16.5v.01"/></svg><span>Novedades</span></a>
+        <a href="validacionINV.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>Validación INV</span></a>
+        <a href="admin.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Admin</span></a>
+        </nav>
+        <div class="sidebar-user">
+          <div class="top-avatar" id="topAvatar">?</div>
+          <div class="sidebar-user-info">
+            <div class="top-name" id="topName">Cargando...</div>
+            <div class="top-role" id="topRole">—</div>
+          </div>
+          <button class="sidebar-logout" onclick="cerrarSesion()" title="Salir" aria-label="Salir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+        </div>
+      </aside>
+
+      <!-- ── ÁREA PRINCIPAL ── -->
+      <main class="app-main">
+        <div class="app-topbar">
+          <div class="breadcrumb">Panel de Control <span class="sep">/</span> <strong>Registro de Novedades</strong></div>
+          <span class="module-tag">Módulo 04</span>
+        </div>
+        <div class="app-content">
+    <header class="page-header">
+      <h1>Registro de <span>Novedades</span></h1>
+      <p>Gestion y seguimiento de novedades operativas</p>
+      <div class="accent-line"></div>
+    </header>
+
+    <div class="session-badge">
+      &nbsp;Sesion: <strong id="sessionLabel">—</strong>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="tab1" onclick="switchTab('registrar')">
+        ➕ Registrar
+      </button>
+      <button class="tab-btn" id="tab2" onclick="switchTab('consultar')">
+        🔍 Consultar
+      </button>
+      <button class="tab-btn" id="tab3" onclick="switchTab('reubicar')">
+        📦 Reubicar
+      </button>
+    </div>
+
+    <!-- ── TAB REGISTRAR ── -->
+    <div id="tabRegistrar" >
+      <div class="card">
+        <p class="card-title">Nueva novedad</p>
+
+        <!-- Auto-relleno -->
+        <div class="grid-2">
+          <div class="field field-auto">
+            <label class="fl">Registrado por</label>
+            <input type="text" id="regPor" readonly />
+          </div>
+          <div class="field field-auto">
+            <label class="fl">Fecha de registro</label>
+            <input type="text" id="regFecha" readonly />
+          </div>
+        </div>
+
+        <!-- Reclamo + botón subreclamo -->
+        <div class="field">
+          <label class="fl"
+            >Reclamo
+            <span style="color: var(--accent-red); font-size: 10px"
+              >*</span
+            ></label
+          >
+          <input
+            type="text"
+            id="reclamo"
+            placeholder="Número o código de reclamo"
+          />
+          <!-- Botón opcional subreclamos -->
+          <div class="section-gap">
+            <button
+              type="button"
+              class="btn-opcional"
+              onclick="togglePanel('panelSubreclamo','btnSubreclamoTxt','subreclamos')"
+            >
+              <span id="btnSubreclamoTxt"
+                >＋ &nbsp;Agregar subreclamo / reclamo relacionado</span
+              >
+            </button>
+            <div class="panel-opcional panel-subreclamo" id="panelSubreclamo">
+              <div class="panel-header">
+                Subreclamos · reclamos relacionados (opcionales)
+              </div>
+              <div class="lista-dinamica" id="listaSubreclamos"></div>
+              <button
+                type="button"
+                class="btn-add-row"
+                onclick="addRow('listaSubreclamos','Ej: SUB-001 o reclamo relacionado')"
+              >
+                + Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Referencias múltiples -->
+        <div class="field">
+          <label class="fl"
+            >Referencia(s)
+            <span style="color: var(--accent-red); font-size: 10px"
+              >*</span
+            ></label
+          >
+          <div class="lista-dinamica" id="listaReferencias">
+            <!-- primera fila se crea con JS -->
+          </div>
+          <button
+            type="button"
+            class="btn-add-row"
+            onclick="addRow('listaReferencias','Referencia del producto')"
+          >
+            + Agregar referencia
+          </button>
+        </div>
+
+        <!-- Cantidad y Ubicación -->
+        <div class="grid-2">
+          <div class="field">
+            <label class="fl"
+              >Cantidad
+              <span style="color: var(--accent-red); font-size: 10px"
+                >*</span
+              ></label
+            >
+            <input type="text" id="cantidad" placeholder="Ej: 12 unidades" />
+          </div>
+          <div class="field">
+            <label class="fl">Ubicación</label>
+            <input type="text" id="ubicacion" placeholder="Ej: C240420260001" />
+          </div>
+        </div>
+
+        <!-- Nota toggle + campo detalle -->
+        <div class="field">
+          <label class="fl">Nota</label>
+          <div class="nota-toggle">
+            <div
+              class="nota-opt selected"
+              id="notaConBtn"
+              onclick="seleccionarNota('Con nota')"
+            >
+              ✔ Con nota
+            </div>
+            <div
+              class="nota-opt"
+              id="notaSinBtn"
+              onclick="seleccionarNota('Sin nota')"
+            >
+              ✕ Sin nota
+            </div>
+          </div>
+          <div class="nota-detalle-wrap visible" id="notaDetalleWrap">
+            <input
+              type="text"
+              id="notaDetalle"
+              placeholder="Ej: Nota #4521, remisión 009..."
+              style="margin-top: 8px"
+            />
+          </div>
+        </div>
+
+        <!-- Observaciones -->
+        <div class="field">
+          <label class="fl">Observaciones</label>
+          <textarea
+            id="observaciones"
+            placeholder="Describe la novedad presentada, causas, impacto, acciones tomadas..."
+          ></textarea>
+        </div>
+
+        <!-- Botón opcional Referencias Extras -->
+        <div class="section-gap">
+          <button
+            type="button"
+            class="btn-opcional"
+            style="
+              border-color: rgba(167, 139, 250, 0.3);
+              color: var(--accent-purple);
+            "
+            onclick="togglePanel('panelRefsExtras','btnRefsExtrasTxt','refsextras')"
+          >
+            <span id="btnRefsExtrasTxt"
+              >＋ &nbsp;Agregar referencias extras (sin identificación)</span
+            >
+          </button>
+          <div class="panel-opcional panel-refs-extra" id="panelRefsExtras">
+            <div class="panel-header purple">
+              ⬡ &nbsp;Referencias extras · sin identificación
+            </div>
+            <div class="lista-dinamica" id="listaRefsExtras"></div>
+            <button
+              type="button"
+              class="btn-add-row"
+              style="
+                border-color: rgba(167, 139, 250, 0.35);
+                color: var(--accent-purple);
+              "
+              onclick="addRowExtra('listaRefsExtras','Referencia sin identificación...','Descripción de la referencia...')"
+            >
+              + Agregar referencia extra
+            </button>
+          </div>
+        </div>
+
+        <button
+          class="btn-primary"
+          id="btnGuardar"
+          data-permiso="crear"
+          onclick="guardarNovedad()"
+          style="margin-top: 18px"
+        >
+          <div class="spinner"></div>
+          <span class="btn-text">Registrar Novedad</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ── TAB CONSULTAR ── -->
+    <div id="tabConsultar" style="display: none">
+      <div class="search-bar">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Buscar por reclamo, subreclamo, referencia, usuario, nota, ubicación..."
+        />
+        <span class="search-icon">⌕</span>
+      </div>
+      <div class="filter-row">
+        <select class="filter-sel" id="filterNota">
+          <option value="">Todas las notas</option>
+          <option value="Con nota">Con nota</option>
+          <option value="Sin nota">Sin nota</option>
+        </select>
+        <select class="filter-sel" id="filterUsuario">
+          <option value="">Todos los usuarios</option>
+        </select>
+        <button class="btn-export-pdf"
+          data-permiso="exportar"
+          onclick="exportarTodosPDF()"
+        >
+          Exportar PDF
+        </button>
+        <button class="btn-export-xls"
+          data-permiso="exportar"
+          onclick="exportarExcel()"
+        >
+          Exportar Excel
+        </button>
+      </div>
+      <div id="contador" style="display: none">—</div>
+      <div id="listaNovedades"></div>
+      <div id="detalleNovedad"></div>
+    </div>
+
+    <!-- ── TAB REUBICAR ── -->
+    <div id="tabReubicar" style="display: none">
+      <div class="card">
+        <p class="card-title">Cambio masivo de ubicación</p>
+        <div class="grid-2">
+          <div class="field">
+            <label class="fl">Ubicación origen</label>
+            <input
+              type="text"
+              id="reubOrigen"
+              placeholder="Ej: LPN-001, A1-23..."
+            />
+          </div>
+          <div class="field">
+            <label class="fl">Ubicación destino</label>
+            <input
+              type="text"
+              id="reubDestino"
+              placeholder="Ej: LPN-002, B4-05..."
+            />
+          </div>
+        </div>
+        <button
+          type="button"
+          class="btn-primary"
+          onclick="buscarParaReubicar()"
+          style="margin-top: 0"
+        >
+          <span>🔍 &nbsp;Buscar novedades en esta ubicación</span>
+        </button>
+
+        <!-- Preview resultados -->
+        <div id="reubPreview" style="display: none; margin-top: 20px">
+          <div
+            id="reubContador"
+          ></div>
+          <div
+            id="reubLista"
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+              margin-bottom: 16px;
+            "
+          ></div>
+          <button
+            type="button"
+            class="btn-primary"
+            id="btnConfirmarReub"
+            data-permiso="editar"
+            onclick="confirmarReubicacion()"
+          >
+            <div class="spinner" id="reubSpinner"></div>
+            <span id="reubBtnTxt">✓ &nbsp;Confirmar cambio de ubicación</span>
+          </button>
+        </div>
+        <div
+          id="reubEmpty" style="display: none"
+        >
+          No se encontraron novedades con esa ubicación
+        </div>
+      </div>
+    </div>
+
+    <!-- ── MODAL EDITAR ── -->
+    <div class="modal-overlay" id="editModal">
+      <div class="modal">
+        <button class="modal-close" onclick="cerrarModal()">✕</button>
+        <p class="modal-title">Editar Novedad</p>
+        <input type="hidden" id="editId" />
+
+        <!-- Reclamo + subreclamos -->
+        <div class="field">
+          <label class="fl">Reclamo</label>
+          <input type="text" id="editReclamo" />
+          <div class="section-gap">
+            <button
+              type="button"
+              class="btn-opcional"
+              onclick="togglePanel('editPanelSubreclamo','editBtnSubreclamoTxt','subreclamos')"
+            >
+              <span id="editBtnSubreclamoTxt"
+                >＋ &nbsp;Subreclamo / reclamo relacionado</span
+              >
+            </button>
+            <div
+              class="panel-opcional panel-subreclamo"
+              id="editPanelSubreclamo"
+            >
+              <div class="panel-header">
+                Subreclamos · reclamos relacionados
+              </div>
+              <div class="lista-dinamica" id="editListaSubreclamos"></div>
+              <button
+                type="button"
+                class="btn-add-row"
+                onclick="addRow('editListaSubreclamos','Ej: SUB-001 o reclamo relacionado')"
+              >
+                + Agregar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Referencias múltiples -->
+        <div class="field">
+          <label class="fl">Referencia(s)</label>
+          <div class="lista-dinamica" id="editListaReferencias"></div>
+          <button
+            type="button"
+            class="btn-add-row"
+            onclick="addRow('editListaReferencias','Referencia del producto')"
+          >
+            + Agregar referencia
+          </button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label class="fl">Cantidad</label>
+            <input type="text" id="editCantidad" />
+          </div>
+          <div class="field">
+            <label class="fl">Ubicación</label>
+            <input
+              type="text"
+              id="editUbicacion"
+              placeholder="Ej: A1-23, B4-05"
+            />
+          </div>
+        </div>
+
+        <!-- Nota toggle + detalle -->
+        <div class="field">
+          <label class="fl">Nota</label>
+          <div class="nota-toggle">
+            <div
+              class="nota-opt"
+              id="editNotaConBtn"
+              onclick="seleccionarNotaEdit('Con nota')"
+            >
+              ✔ Con nota
+            </div>
+            <div
+              class="nota-opt"
+              id="editNotaSinBtn"
+              onclick="seleccionarNotaEdit('Sin nota')"
+            >
+              ✕ Sin nota
+            </div>
+          </div>
+          <div class="nota-detalle-wrap" id="editNotaDetalleWrap">
+            <input
+              type="text"
+              id="editNotaDetalle"
+              placeholder="Ej: Nota #4521, remisión 009..."
+              style="margin-top: 8px"
+            />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="fl">Observaciones</label>
+          <textarea id="editObservaciones" style="min-height: 100px"></textarea>
+        </div>
+
+        <!-- Referencias extras en modal -->
+        <div class="section-gap">
+          <button
+            type="button"
+            class="btn-opcional"
+            style="
+              border-color: rgba(167, 139, 250, 0.3);
+              color: var(--accent-purple);
+            "
+            onclick="togglePanel('editPanelRefsExtras','editBtnRefsExtrasTxt','refsextras')"
+          >
+            <span id="editBtnRefsExtrasTxt"
+              >＋ &nbsp;Referencias extras (sin identificación)</span
+            >
+          </button>
+          <div class="panel-opcional panel-refs-extra" id="editPanelRefsExtras">
+            <div class="panel-header purple">
+              ⬡ &nbsp;Referencias extras · sin identificación
+            </div>
+            <div class="lista-dinamica" id="editListaRefsExtras"></div>
+            <button
+              type="button"
+              class="btn-add-row"
+              style="
+                border-color: rgba(167, 139, 250, 0.35);
+                color: var(--accent-purple);
+              "
+              onclick="addRowExtra('editListaRefsExtras','Referencia sin identificación...','Descripción...')"
+            >
+              + Agregar referencia extra
+            </button>
+          </div>
+        </div>
+
+        <button
+          class="btn-save"
+          data-permiso="editar"
+          onclick="guardarEdicion()"
+          style="margin-top: 14px"
+        >
+          Guardar cambios
+        </button>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+    <a href="index.html" class="nav-link">&nbsp;Inicio</a>
+
+    
+        </div>
+      </main>
+    </div>
+
+    <script src="js/layout.js"></script>
+    <!-- Firebase compat (global scope, no module needed) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="js/novedades.js"></script>
+  </body>
+</html>

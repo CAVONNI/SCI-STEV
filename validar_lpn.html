@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icono-touch-de-apple.png" />
+    <meta name="apple-mobile-web-app-title" content="SCI-STEV" />
+    <link rel="manifest" href="./sitio.manifiesto web" />
+    <title>Consulta LPN</title>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <link rel="stylesheet" href="css/validar_lpn.css" />
+      <link rel="stylesheet" href="css/layout.css" />
+  </head>
+
+  <body class="has-shell" data-modulo="modulo1">
+    <script src="js/permisos.js"></script>
+    <div class="app-shell">
+      <!-- ── BARRA LATERAL ── -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m8 12 3 3 5-6"/></svg></span>
+          <div>
+            <div class="brand-name">STEV</div>
+            <div class="brand-sub">Control System</div>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Panel Principal</span></a>
+        <a href="validar_lpn.html" class="nav-item active"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7.5 6v12M11 6v12M14.5 6v12M18 6v12M20.5 6v12"/></svg><span>Validar LPN</span></a>
+        <a href="guias.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Registro de Guías</span></a>
+        <a href="buscar_guia.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar Guía</span></a>
+        <a href="auditoria.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="m9 14 2 2 4-4"/></svg><span>Historial de Guías</span></a>
+        <a href="novedades.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.3 2.6 17.6A2 2 0 0 0 4.3 20.6h15.4a2 2 0 0 0 1.7-3l-7.7-13.3a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 16.5v.01"/></svg><span>Novedades</span></a>
+        <a href="validacionINV.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>Validación INV</span></a>
+        <a href="admin.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Admin</span></a>
+        </nav>
+        <div class="sidebar-user">
+          <div class="top-avatar" id="topAvatar">?</div>
+          <div class="sidebar-user-info">
+            <div class="top-name" id="topName">Cargando...</div>
+            <div class="top-role" id="topRole">—</div>
+          </div>
+          <button class="sidebar-logout" onclick="cerrarSesion()" title="Salir" aria-label="Salir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+        </div>
+      </aside>
+
+      <!-- ── ÁREA PRINCIPAL ── -->
+      <main class="app-main">
+        <div class="app-topbar">
+          <div class="breadcrumb">Panel de Control <span class="sep">/</span> <strong>Validar LPN</strong></div>
+          <span class="module-tag">Módulo 01</span>
+        </div>
+        <div class="app-content">
+    <div class="contenedor">
+      <h2>Validar LPN</h2>
+
+      <label>Operación</label>
+      <select id="operacion">
+        <option value="baja">Dar de baja</option>
+        <option value="reintegro">Reintegro</option>
+      </select>
+
+      <label>Subir archivo Excel</label>
+      <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" />
+
+      <div class="bloque" id="bloqueTipos" style="display: none">
+        <label>Subir Excel ASN POR NOTA (Nota / ASN)</label>
+        <input type="file" id="excelTipoFile" accept=".xlsx,.xls,.csv" />
+      </div>
+
+      <label>Ingresar LPN</label>
+      <input type="text" id="lpnInput" placeholder="Ej: R060120268656" />
+      <label>Filtrar por</label>
+      <select id="filtroCampo">
+        <option value="LPN">LPN</option>
+        <option value="NOTA">NOTA</option>
+        <option value="REFERENCIA">REFERENCIA</option>
+        <option value="TIPO">TIPO</option>
+      </select>
+      <button onclick="buscarLPN()">Buscar</button>
+
+      <div class="resultado" id="resultado"></div>
+    </div>
+
+    <a href="registro.html" class="boton-registro">Ver Registros de LPN</a>
+    <a href="index.html" class="boton-registro_volver">Volver</a>
+    <button id="btnTop" onclick="irArriba()">↑</button>
+
+    
+        </div>
+      </main>
+    </div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/validar_lpn.js"></script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icono-touch-de-apple.png" />
+    <meta name="apple-mobile-web-app-title" content="SCI-STEV" />
+    <link rel="manifest" href="./sitio.manifiesto web" />
+    <title>Acceso · Reclamos CLH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+  <body>
+    <div class="brand">
+      <div class="brand-logo">⬡ &nbsp;Sistema de control</div>
+      <h1>Reclamos <span>CLH</span></h1>
+      <p class="brand-sub">Acceso al panel principal</p>
+      <div class="accent-bar"></div>
+    </div>
+
+    <div class="card">
+      <p class="card-title">Identificación de usuario</p>
+
+      <div class="field">
+        <label class="field-label">Usuario</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input type="text" id="userInput" placeholder="Tu nombre de usuario" autocomplete="username" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Contraseña</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="passInput" placeholder="••••••••" autocomplete="current-password" />
+          <button class="eye-toggle" type="button" onclick="togglePass()" id="eyeBtn">👁</button>
+        </div>
+      </div>
+
+      <button class="btn-login" id="btnLogin" onclick="iniciarSesion()">
+        <div class="spinner"></div>
+        <span class="btn-text">Ingresar al sistema</span>
+      </button>
+
+      <div class="error-msg" id="errorMsg"></div>
+      <p class="footer-note">Steven Realpe · v2.0</p>
+    </div>
+
+    <script type="module" src="js/login.js"></script>
+  </body>
+</html>

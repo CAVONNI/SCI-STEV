@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="./favicon-96x96.png"
+      sizes="96x96"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="./icono-touch-de-apple.png"
+    />
+    <meta name="apple-mobile-web-app-title" content="SCI-STEV" />
+    <link rel="manifest" href="./sitio.manifiesto web" />
+    <title>Panel Admin · Reclamos CLH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/admin.css" />
+      <link rel="stylesheet" href="css/layout.css" />
+  </head>
+  <body class="has-shell">
+    <div class="app-shell">
+      <!-- ── BARRA LATERAL ── -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m8 12 3 3 5-6"/></svg></span>
+          <div>
+            <div class="brand-name">STEV</div>
+            <div class="brand-sub">Control System</div>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+        <a href="index.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Panel Principal</span></a>
+        <a href="validar_lpn.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6v12M7.5 6v12M11 6v12M14.5 6v12M18 6v12M20.5 6v12"/></svg><span>Validar LPN</span></a>
+        <a href="guias.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg><span>Registro de Guías</span></a>
+        <a href="buscar_guia.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Buscar Guía</span></a>
+        <a href="auditoria.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 6H6a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-2"/><path d="m9 14 2 2 4-4"/></svg><span>Historial de Guías</span></a>
+        <a href="novedades.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.3 2.6 17.6A2 2 0 0 0 4.3 20.6h15.4a2 2 0 0 0 1.7-3l-7.7-13.3a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 16.5v.01"/></svg><span>Novedades</span></a>
+        <a href="validacionINV.html" class="nav-item"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg><span>Validación INV</span></a>
+        <a href="admin.html" class="nav-item active"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Admin</span></a>
+        </nav>
+        <div class="sidebar-user">
+          <div class="top-avatar" id="topAvatar">?</div>
+          <div class="sidebar-user-info">
+            <div class="top-name" id="topName">Cargando...</div>
+            <div class="top-role" id="topRole">—</div>
+          </div>
+          <button class="sidebar-logout" onclick="cerrarSesion()" title="Salir" aria-label="Salir"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button>
+        </div>
+      </aside>
+
+      <!-- ── ÁREA PRINCIPAL ── -->
+      <main class="app-main">
+        <div class="app-topbar">
+          <div class="breadcrumb">Panel de Control <span class="sep">/</span> <strong>Panel de Admin</strong></div>
+        </div>
+        <div class="app-content">
+    <!-- ── LOCK SCREEN ── -->
+    <div id="lockScreen">
+      <div class="lock-icon">🔐</div>
+      <h2>Administración</h2>
+      <p>Ingresa la clave de administrador para continuar</p>
+      <input
+        type="password"
+        class="lock-input"
+        id="adminKeyInput"
+        placeholder="••••••••"
+      />
+      <button class="btn-unlock" onclick="verificarAdmin()">Desbloquear</button>
+      <p class="lock-error" id="lockError"></p>
+    </div>
+
+    <!-- ── ADMIN PANEL ── -->
+    <div id="adminPanel">
+      <header class="page-header">
+        <h1>Panel de <span>Admin</span></h1>
+        <p>Gestión de usuarios y permisos del sistema</p>
+        <div class="accent-line"></div>
+      </header>
+
+      <div class="tabs">
+        <button class="tab-btn active" id="tab1" onclick="switchTab('crear')">
+          ➕ Crear
+        </button>
+        <button class="tab-btn" id="tab2" onclick="switchTab('usuarios')">
+          👥 Usuarios
+        </button>
+        <button class="tab-btn" id="tab3" onclick="switchTab('clave')">
+          🔑 Mi clave
+        </button>
+      </div>
+
+      <!-- Tab: Crear usuario -->
+      <div id="tabCrear">
+        <div class="card">
+          <p class="card-title">Nuevo usuario</p>
+          <div class="row-2">
+            <div class="field">
+              <label class="fl">Username (ID)</label>
+              <input type="text" id="newUsername" placeholder="ej: juan123" />
+            </div>
+            <div class="field">
+              <label class="fl">Nombre visible</label>
+              <input type="text" id="newNombre" placeholder="ej: Juan Pérez" />
+            </div>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label class="fl">Contraseña</label>
+              <input
+                type="password"
+                id="newClave"
+                placeholder="Mínimo 4 caracteres"
+              />
+            </div>
+            <div class="field">
+              <label class="fl">Rol</label>
+              <select id="newRol">
+                <option value="operario">Operario</option>
+                <option value="supervisor">Supervisor</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="crearUsuario()">
+            Crear usuario
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab: Lista de usuarios -->
+      <div id="tabUsuarios" style="display: none">
+        <div class="card">
+          <p class="card-title">Usuarios registrados</p>
+          <div id="userListContainer">
+            <div class="empty-state">Cargando usuarios...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Cambiar clave admin -->
+      <div id="tabClave" style="display: none">
+        <div class="card">
+          <p class="card-title">Cambiar clave de administrador</p>
+          <div class="field">
+            <label class="fl">Clave actual</label
+            ><input type="password" id="claveActual" placeholder="••••••••" />
+          </div>
+          <div class="field">
+            <label class="fl">Nueva clave</label
+            ><input type="password" id="claveNueva" placeholder="••••••••" />
+          </div>
+          <div class="field">
+            <label class="fl">Confirmar nueva clave</label
+            ><input type="password" id="claveConfirm" placeholder="••••••••" />
+          </div>
+          <button class="btn-primary" onclick="cambiarClaveAdmin()">
+            Actualizar clave
+          </button>
+        </div>
+      </div>
+
+      <a href="index.html" class="nav-link">⬡ &nbsp;Volver al panel</a>
+    </div>
+
+    <!-- ── MODAL EDITAR (con tabs: Datos / Permisos) ── -->
+    <div class="modal-overlay" id="editModal">
+      <div class="modal">
+        <button class="modal-close" onclick="cerrarModal()">✕</button>
+        <p class="modal-title">Editar usuario</p>
+        <p class="modal-subtitle" id="modalSubtitle">@username</p>
+
+        <div class="modal-tabs">
+          <button
+            class="modal-tab active"
+            id="mtab1"
+            onclick="switchModalTab('datos')"
+          >
+            👤 Datos
+          </button>
+          <button
+            class="modal-tab"
+            id="mtab2"
+            onclick="switchModalTab('permisos')"
+          >
+            🔒 Permisos
+          </button>
+        </div>
+
+        <!-- Pestaña datos -->
+        <div id="mTabDatos">
+          <input type="hidden" id="editUsername" />
+          <div class="field">
+            <label class="fl">Nombre visible</label
+            ><input type="text" id="editNombre" />
+          </div>
+          <div class="field">
+            <label class="fl">Nueva contraseña</label
+            ><input
+              type="password"
+              id="editClave"
+              placeholder="Dejar vacío para no cambiar"
+            />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label class="fl">Rol</label>
+              <select id="editRol">
+                <option value="operario">Operario</option>
+                <option value="supervisor">Supervisor</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="fl">Estado</label>
+              <select id="editActivo">
+                <option value="true">Activo</option>
+                <option value="false">Inactivo</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-primary" onclick="guardarEdicion()">
+            Guardar cambios
+          </button>
+        </div>
+
+        <!-- Pestaña permisos -->
+        <div id="mTabPermisos" style="display: none">
+          <!-- Módulos -->
+          <div class="permisos-section">
+            <div class="permisos-section-title">Módulos con acceso</div>
+            <div class="modulos-grid" id="modulosGrid">
+              <!-- Se genera con JS -->
+            </div>
+          </div>
+
+          <!-- Acciones -->
+          <div class="permisos-section">
+            <div class="permisos-section-title">Acciones permitidas</div>
+            <div class="acciones-grid" id="accionesGrid">
+              <!-- Se genera con JS -->
+            </div>
+          </div>
+
+          <button class="btn-primary" onclick="guardarPermisos()">
+            Guardar permisos
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    
+        </div>
+      </main>
+    </div>
+
+    <script src="js/layout.js"></script>
+    <script type="module" src="js/admin.js"></script>
+  </body>
+</html>
