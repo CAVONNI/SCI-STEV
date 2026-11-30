@@ -1,0 +1,325 @@
+/* ================================================
+   ESTILOS — registro.html
+   Movido tal cual desde el \3c style> en línea del HTML.
+   ================================================ */
+
+/* ================================================
+HISTORIAL DE ESCANEOS — Corporate Warehouse UI
+================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  --bg-deep: #f3f5f9;
+  --bg-panel: #ffffff;
+  --bg-card: #ffffff;
+  --bg-row-alt: #f8fafc;
+  --accent-primary: #1e54b7;
+  --accent-glow: rgba(30, 84, 183, 0.10);
+  --accent-amber: #d97706;
+  --accent-green: #16a34a;
+  --accent-red: #dc2626;
+  --border: #e3e8f0;
+  --border-strong: #c9d3e3;
+  --text-primary: #111827;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7585;
+  --shadow-card: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+  --shadow-glow: 0 4px 12px rgba(30, 84, 183, 0.15);
+  --font-display: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --accent-hover: #1a479c;
+  --shadow-hover: 0 4px 14px rgba(16, 24, 40, 0.10);
+  --shadow-pop: 0 12px 32px rgba(16, 24, 40, 0.18);
+  --accent: #1e54b7;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-display);
+  background-color: var(--bg-deep);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 48px 24px 64px;
+  color: var(--text-primary);
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+h3::after {
+  display: none;
+}
+
+#contadorRegistros {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(30, 84, 183, 0.04);
+}
+
+.table-wrapper {
+  width: 100%;
+  max-width: 900px;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+
+#tablaHistorial {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+  min-width: 560px;
+  overflow: hidden;
+}
+
+#tablaHistorial thead {
+  background: #f1f4f9;
+  border-bottom: 2px solid var(--accent-primary);
+  position: relative;
+  color: var(--text-secondary);
+}
+
+#tablaHistorial th {
+  padding: 16px 20px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-primary);
+  white-space: nowrap;
+  position: relative;
+}
+
+#tablaHistorial th:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: var(--border);
+}
+
+#tablaHistorial tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease, transform 0.15s ease;
+  animation: fadeInRow 0.4s ease both;
+}
+
+@keyframes fadeInRow {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+#tablaHistorial tbody tr:nth-child(even) {
+  background: var(--bg-row-alt);
+}
+
+#tablaHistorial tbody tr:hover {
+  background: rgba(30, 84, 183, 0.07);
+  border-color: var(--border-strong);
+}
+
+#tablaHistorial tbody tr:last-child {
+  border-bottom: none;
+}
+
+#tablaHistorial td {
+  padding: 14px 20px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+#tablaHistorial td:first-child {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-primary);
+}
+
+#tablaHistorial td:nth-child(2) {
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+
+#tablaHistorial td:nth-child(3) {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-amber);
+}
+
+#tablaHistorial td:nth-child(4) {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#tablaHistorial td:nth-child(5) {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#tablaHistorial td:nth-child(5)::after {
+  content: attr(data-tipo);
+}
+
+/* ── BUTTONS ── */
+.botones {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 28px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  margin-top: 20px;
+  margin-inline: 6px;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.botones:first-of-type {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+}
+
+.botones:first-of-type:hover {
+  background: var(--accent-hover);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+  color: #ffffff;
+}
+
+.botones:last-of-type,
+.botones + .botones {
+  background: rgba(239, 68, 68, 0.08);
+  color: var(--accent-red);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.botones:last-of-type:hover,
+.botones + .botones:hover {
+  background: rgba(239, 68, 68, 0.18);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.botones:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+/* ── BACK LINK ── */
+.boton-registro {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.boton-registro::before {
+  content: "← ";
+}
+
+.boton-registro:hover {
+  color: var(--accent-primary);
+  border-color: var(--border);
+  background: var(--accent-glow);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  body {
+    padding: 32px 16px 48px;
+    background-color: var(--bg-deep);
+  }
+
+  h3 {
+    font-size: 26px;
+  }
+
+  #tablaHistorial th,
+  #tablaHistorial td {
+    padding: 12px 14px;
+  }
+
+  .botones {
+    padding: 11px 20px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  h3 {
+    font-size: 22px;
+  }
+
+  .botones {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin-inline: 0;
+  }
+}
+
+/* ── ESTRUCTURA (marco con barra lateral) ── */
+#contadorRegistros { align-self: flex-start; margin: 0; }
+#tablaHistorial {
+  width: 100%;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+.botones { align-self: flex-start; width: auto; margin: 0; }
+.boton-registro { align-self: flex-start; margin: 0; }
+.app-content > .botones + .botones { margin-top: 0; }
