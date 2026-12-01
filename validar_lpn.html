@@ -6,9 +6,9 @@
     <link rel="icon" type="image/png" href="./favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="shortcut icon" href="./favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="./icono-touch-de-apple.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="SCI-STEV" />
-    <link rel="manifest" href="./sitio.manifiesto web" />
+    <link rel="manifest" href="./site.webmanifest" />
     <title>Consulta LPN</title>
 
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -57,23 +57,45 @@
           <span class="module-tag">Módulo 01</span>
         </div>
         <div class="app-content">
+    <!-- ── BLOQUE: TARJETA PRINCIPAL DEL MÓDULO ──
+         Contiene el formulario de validación: operación, archivos Excel,
+         Ubicación Destino, búsqueda de LPN, referencia manual y resultado. -->
     <div class="contenedor">
       <h2>Validar LPN</h2>
 
+      <!-- Operación: DAR DE BAJA o REINTEGRO (las dos usan Ubicación Destino y referencia manual) -->
       <label>Operación</label>
       <select id="operacion">
         <option value="baja">Dar de baja</option>
         <option value="reintegro">Reintegro</option>
       </select>
 
+      <!-- Excel principal con las referencias a buscar -->
       <label>Subir archivo Excel</label>
       <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" />
 
+      <!-- Excel "ASN POR NOTA": solo se muestra en REINTEGRO (lo controla validar_lpn.js) -->
       <div class="bloque" id="bloqueTipos" style="display: none">
         <label>Subir Excel ASN POR NOTA (Nota / ASN)</label>
         <input type="file" id="excelTipoFile" accept=".xlsx,.xls,.csv" />
       </div>
 
+      <!-- ── BLOQUE NUEVO: UBICACIÓN DESTINO ──
+           Lugar físico donde se coloca la referencia escaneada.
+           Es OBLIGATORIO: sin este dato no se guarda ningún registro
+           (ni por búsqueda ni manual), en baja y en reintegro. -->
+      <label for="ubicacionDestino">Ubicación Destino <span class="obligatorio">*</span></label>
+      <input
+        type="text"
+        id="ubicacionDestino"
+        placeholder="Ej: A-01-03"
+        autocomplete="off"
+      />
+      <small class="ayuda-campo">
+        Lugar físico donde se coloca la referencia. Sin este dato no se guarda el registro.
+      </small>
+
+      <!-- Búsqueda: LPN (o el valor del filtro elegido) -->
       <label>Ingresar LPN</label>
       <input type="text" id="lpnInput" placeholder="Ej: R060120268656" />
       <label>Filtrar por</label>
@@ -85,9 +107,54 @@
       </select>
       <button onclick="buscarLPN()">Buscar</button>
 
+      <!-- ── BLOQUE NUEVO: AGREGAR REFERENCIA MANUAL ──
+           El botón abre/cierra un panel con los mismos campos de la tabla
+           para registrar a mano una referencia que no está en el Excel.
+           Se guarda en el mismo historial, junto con la Ubicación Destino. -->
+      <button type="button" id="btnManual" class="btn-secundario" onclick="toggleManual()">
+        Agregar referencia manual
+      </button>
+
+      <div class="bloque-manual oculto" id="bloqueManual">
+        <div class="manual-titulo" id="manualTitulo">Referencia manual</div>
+        <small class="ayuda-campo">
+          Llena los campos de la tabla. Se guardará con la Ubicación Destino indicada arriba.
+        </small>
+
+        <div class="manual-grid">
+          <div class="manual-campo">
+            <label for="manualLpn">LPN <span class="obligatorio">*</span></label>
+            <input type="text" id="manualLpn" placeholder="Ej: R060120268656" autocomplete="off" />
+          </div>
+          <div class="manual-campo">
+            <label for="manualReferencia">Referencia <span class="obligatorio">*</span></label>
+            <input type="text" id="manualReferencia" placeholder="Código de la referencia" autocomplete="off" />
+          </div>
+          <div class="manual-campo">
+            <label for="manualCantidad">Cantidad <span class="obligatorio">*</span></label>
+            <input type="number" id="manualCantidad" placeholder="Ej: 12" min="1" step="any" inputmode="decimal" />
+          </div>
+          <div class="manual-campo">
+            <label for="manualNota">Nota</label>
+            <input type="text" id="manualNota" placeholder="Opcional" autocomplete="off" />
+          </div>
+          <div class="manual-campo manual-ancho">
+            <label for="manualTipo">Tipo</label>
+            <input type="text" id="manualTipo" placeholder="Opcional (en reintegro se intenta resolver por la Nota)" autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="manual-acciones">
+          <button type="button" onclick="guardarManual()">Guardar referencia</button>
+          <button type="button" class="btn-secundario" onclick="cancelarManual()">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- Recuadro donde aparece el resultado (guardado, advertencias o lista de coincidencias) -->
       <div class="resultado" id="resultado"></div>
     </div>
 
+    <!-- Enlaces de navegación y botón para subir al inicio de la página -->
     <a href="registro.html" class="boton-registro">Ver Registros de LPN</a>
     <a href="index.html" class="boton-registro_volver">Volver</a>
     <button id="btnTop" onclick="irArriba()">↑</button>

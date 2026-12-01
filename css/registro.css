@@ -1,6 +1,6 @@
 /* ================================================
    ESTILOS — registro.html
-   Movido tal cual desde el \3c style> en línea del HTML.
+   Movido tal cual desde el <style> en línea del HTML.
    ================================================ */
 
 /* ================================================
@@ -202,6 +202,14 @@ h3::after {
 
 #tablaHistorial td:nth-child(5)::after {
   content: attr(data-tipo);
+}
+
+/* NUEVO: columna Ubicación Destino */
+#tablaHistorial td:nth-child(6) {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-primary);
 }
 
 /* ── BUTTONS ── */

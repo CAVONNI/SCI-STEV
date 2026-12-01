@@ -1,6 +1,6 @@
 /* ================================================
    ESTILOS — validar_lpn.html
-   Movido tal cual desde el \3c style> en línea del HTML.
+   Movido tal cual desde el <style> en línea del HTML.
    ================================================ */
 
 /* VALIDAR LPN — Corporate Warehouse UI */
@@ -52,13 +52,13 @@ label {
   font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--text-muted); margin-top: 14px; margin-bottom: 4px;
 }
 
-input[type="text"], input[type="file"] {
+input[type="text"], input[type="number"], input[type="file"] {
   width: 100%; background: #ffffff; border: 1px solid var(--border);
   border-radius: var(--radius-sm); color: var(--text-primary); font-family: var(--font-mono);
   font-size: 13px; padding: 12px 16px; transition: border-color 0.2s ease, box-shadow 0.2s ease; outline: none;
 }
-input[type="text"]::placeholder { color: var(--text-muted); font-size: 12px; }
-input[type="text"]:focus, input[type="file"]:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(30, 84, 183, 0.1); }
+input[type="text"]::placeholder, input[type="number"]::placeholder { color: var(--text-muted); font-size: 12px; }
+input[type="text"]:focus, input[type="number"]:focus, input[type="file"]:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(30, 84, 183, 0.1); }
 input[type="file"] { cursor: pointer; padding: 10px 16px; color: var(--text-secondary); }
 input[type="file"]::-webkit-file-upload-button {
   background: rgba(30, 84, 183, 0.08); color: var(--accent-primary); border: 1px solid var(--border-strong);
@@ -142,3 +142,54 @@ select:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(3
   width: auto;
   margin: 0;
 }
+
+/* ================================================
+   NUEVO — UBICACIÓN DESTINO Y REFERENCIA MANUAL
+   ================================================ */
+
+/* Asterisco de campo obligatorio */
+.obligatorio { color: var(--accent-red); font-weight: 700; }
+
+/* Texto de ayuda pequeño bajo un campo */
+.ayuda-campo { display: block; margin-top: 4px; font-size: 12px; line-height: 1.4; color: var(--text-muted); }
+
+/* Campo con error (obligatorio vacío): borde rojo */
+input.invalido, input.invalido:focus {
+  border-color: var(--accent-red);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+/* La ubicación se escribe en mayúsculas (también se guarda así) */
+#ubicacionDestino { text-transform: uppercase; }
+#ubicacionDestino::placeholder { text-transform: none; }
+
+/* Botón secundario (contorno): "Agregar referencia manual" y "Cancelar" */
+.btn-secundario {
+  background: #ffffff; color: var(--accent); border: 1px solid var(--accent); box-shadow: none;
+}
+.btn-secundario:hover { background: var(--accent-glow); color: var(--accent); }
+
+/* Panel de la referencia manual */
+.bloque-manual {
+  display: flex; flex-direction: column; gap: 4px; margin-top: 18px; padding: 18px;
+  background: #f7f9fc; border: 1px solid var(--border); border-radius: var(--radius);
+}
+.bloque-manual.oculto { display: none; }
+.manual-titulo { font-size: 15px; font-weight: 700; color: var(--text-primary); }
+
+/* Campos del panel en dos columnas (una sola en pantallas pequeñas) */
+.manual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; }
+.manual-campo { display: flex; flex-direction: column; min-width: 0; }
+.manual-ancho { grid-column: 1 / -1; }
+
+/* Botones del panel: Guardar y Cancelar lado a lado */
+.manual-acciones { display: flex; gap: 10px; }
+.manual-acciones button { flex: 1; width: auto; }
+
+@media (max-width: 520px) {
+  .manual-grid { grid-template-columns: 1fr; }
+  .manual-acciones { flex-direction: column; }
+}
+
+/* Aviso de ubicación vacía que se muestra encima de la lista de coincidencias */
+.aviso-ubicacion { margin-bottom: 12px; font-weight: 600; color: var(--accent-amber); }
