@@ -1,3 +1,4 @@
+window.Cargando = window.Cargando || { mostrar() {}, ocultar() {}, texto() {}, envolverGlobal() {} };
 /* ================================================
    FUNCIONES — buscar_guia.html
    Código movido tal cual desde el <script> en línea del HTML.
@@ -84,6 +85,10 @@ window.exportarExcel = function () {
 };
 
 async function cargarDatos() {
+  Cargando.mostrar("Cargando guías...");
+  try { await cargarDatosInterno(); } finally { Cargando.ocultar(); }
+}
+async function cargarDatosInterno() {
   resultadoEl.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>`;
   try {
     const snap = await getDocs(collection(db, "guias"));
@@ -337,3 +342,8 @@ function showToast(msg, type) {
 }
 
 cargarDatos();
+
+/* ── Animación de carga (cargando.js) ── */
+Cargando.envolverGlobal("mostrarDetalle", "Cargando guía...");
+Cargando.envolverGlobal("guardarEdicion", "Guardando cambios...");
+Cargando.envolverGlobal("eliminarGuia", "Eliminando registro...");

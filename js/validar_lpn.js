@@ -1,3 +1,5 @@
+window.Cargando = window.Cargando || { mostrar() {}, ocultar() {}, texto() {}, envolverGlobal() {} };
+window.Aviso = window.Aviso || { ok() {}, error() {}, info() {} };
 /* ================================================
    FUNCIONES — validar_lpn.html
    Módulo de validación de LPN (baja y reintegro).
@@ -8,6 +10,9 @@
       (baja y reintegro, búsqueda y referencia manual).
    3) "Agregar referencia manual": permite digitar a mano los campos
       de la tabla y guardarlos junto con los demás registros.
+   4) Al guardar: se borran los campos (LPN y Ubicación Destino) y aparece
+      un mensaje de confirmación.
+   5) Animación de "Cargando" al leer Excel y al guardar en la base de datos.
    Script clásico (no es módulo).
    ================================================ */
 
@@ -39,10 +44,7 @@
   const COLECCION_HISTORIAL_LPN = "historialLPN";
   const NOMBRE_OPERACION = { baja: "DAR DE BAJA", reintegro: "REINTEGRO" };
   
-  /* Si es true, la Ubicación Destino se borra después de cada registro guardado
-     (obliga a escribirla de nuevo en cada referencia). Si es false, se conserva
-     para escanear varias referencias seguidas hacia la misma ubicación. */
-  const LIMPIAR_UBICACION_AL_GUARDAR = false;
+  
   
   let datosExcel = []; // Excel principal
   let listaTipos = []; // Excel ASN POR NOTA: [{clave, digitos, tipo}]
@@ -132,6 +134,7 @@
   $("excelFile").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
+    Cargando.mostrar("Leyendo Excel principal...", true);
     try {
       const wb = await leerWorkbook(file);
       datosExcel = filasNormalizadas(wb.Sheets[wb.SheetNames[0]]);
@@ -139,12 +142,15 @@
     } catch (error) {
       console.error(error);
       mostrar("No se pudo leer el archivo Excel.", "resultado no-encontrado");
+    } finally {
+      Cargando.ocultar();
     }
   });
   
   $("excelTipoFile").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
+    Cargando.mostrar("Leyendo Excel ASN POR NOTA...", true);
     try {
       listaTipos = extraerListaTipos(await leerWorkbook(file));
       console.log("ASN POR NOTA cargado:", listaTipos.length, "notas");
@@ -154,6 +160,8 @@
     } catch (error) {
       console.error(error);
       mostrar("No se pudo leer el archivo de ASN POR NOTA.", "resultado no-encontrado");
+    } finally {
+      Cargando.ocultar();
     }
   });
   
@@ -305,10 +313,17 @@
   }
   
   /* ── BLOQUE: DESPUÉS DE GUARDAR ──
-     Se ejecuta cuando un registro se guardó bien: opcionalmente borra la
-     Ubicación Destino (según LIMPIAR_UBICACION_AL_GUARDAR). */
+     Se ejecuta cuando un registro se guardó bien: borra los campos
+     (LPN y Ubicación Destino) y muestra el mensaje de confirmación. */
   function despuesDeGuardar() {
-    if (LIMPIAR_UBICACION_AL_GUARDAR) $("ubicacionDestino").value = "";
+    // Se borran los campos para el siguiente registro
+    $("lpnInput").value = "";
+    $("ubicacionDestino").value = "";
+    $("ubicacionDestino").classList.remove("invalido");
+    itemPendiente = null;
+    listoParaLimpiar = false; // el campo ya está vacío: el próximo Enter busca
+    Aviso.ok("✓ Registro guardado correctamente");
+    $("lpnInput").focus();
   }
   
   /* ── BLOQUE: GUARDAR UN DATO MOSTRADO ──
@@ -530,3 +545,6 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   window.irArriba = irArriba;
+/* ── Animación de carga (cargando.js) ── */
+Cargando.envolverGlobal("seleccionar", "Guardando registro...");
+Cargando.envolverGlobal("guardarManual", "Guardando referencia...");

@@ -1,3 +1,4 @@
+window.Cargando = window.Cargando || { mostrar() {}, ocultar() {}, texto() {}, envolverGlobal() {} };
 /* ================================================
    FUNCIONES — guias.html
    Código movido tal cual desde el <script> en línea del HTML.
@@ -97,11 +98,14 @@ function comprimirImagen(base64, callback) {
     canvas.getContext("2d").drawImage(img, 0, 0, w, h);
     callback(canvas.toDataURL("image/jpeg", 0.6));
   };
+  img.onerror = function () { Cargando.ocultar(); };
   img.src = base64;
 }
 
 function mostrarPreview(base64) {
+  Cargando.mostrar("Procesando imagen...");
   comprimirImagen(base64, function (c) {
+    Cargando.ocultar();
     imagenBase64 = c;
     document.getElementById("previewImg").src = c;
     document.getElementById("imagePreview").style.display = "block";
@@ -190,6 +194,7 @@ window.guardarGuia = async function () {
   try {
     let imagenURL = null;
     if (imagenBase64) {
+      Cargando.texto("Subiendo imagen...");
       const storageRef = ref(storage, `guias/${guia}_${Date.now()}.jpg`);
       await uploadString(storageRef, imagenBase64, "data_url");
       imagenURL = await getDownloadURL(storageRef);
@@ -244,3 +249,7 @@ function showToast(msg, type) {
   t.className = "toast " + type + " show";
   setTimeout(() => t.classList.remove("show"), 3500);
 }
+
+/* ── Animación de carga (cargando.js) ── */
+Cargando.envolverGlobal("abrirCamara", "Abriendo cámara...");
+Cargando.envolverGlobal("guardarGuia", "Guardando guía...");

@@ -1,3 +1,4 @@
+window.Cargando = window.Cargando || { mostrar() {}, ocultar() {}, texto() {}, envolverGlobal() {} };
 /* ================================================
    FUNCIONES — auditoria.html
    Código movido tal cual desde el <script> en línea del HTML.
@@ -29,6 +30,10 @@ if (!sessionStorage.getItem("clh_user")) {
 let todosLosEventos = [];
 
 async function cargar() {
+  Cargando.mostrar("Cargando auditoría...");
+  try { await cargarInterno(); } finally { Cargando.ocultar(); }
+}
+async function cargarInterno() {
   const el = document.getElementById("listaAuditoria");
   el.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>`;
   try {

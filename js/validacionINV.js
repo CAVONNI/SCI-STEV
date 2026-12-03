@@ -1,3 +1,4 @@
+window.Cargando = window.Cargando || { mostrar() {}, ocultar() {}, texto() {}, envolverGlobal() {} };
 /* ================================================
    FUNCIONES — validacionINV.html
    Código movido tal cual desde el <script> en línea del HTML.
@@ -136,8 +137,15 @@ document
         console.error(err);
         showStatus("err", "Error al leer el archivo: " + err.message);
         toast("Error al leer el Excel", "red");
+      } finally {
+        Cargando.ocultar();
       }
     };
+    reader.onerror = function () {
+      Cargando.ocultar();
+      toast("No se pudo leer el archivo", "red");
+    };
+    Cargando.mostrar("Leyendo Excel...", true);
     reader.readAsArrayBuffer(file);
   });
 
@@ -818,3 +826,9 @@ document
   .addEventListener("keydown", function (e) {
     if (e.key === "Enter") buscarYAgregar();
   });
+
+/* ── Animación de carga (cargando.js) ── */
+Cargando.envolverGlobal("toggleScanner", "Abriendo cámara...");
+Cargando.envolverGlobal("iniciarCamaraFoto", "Abriendo cámara...");
+Cargando.envolverGlobal("generarPDF", "Generando PDF...", true);
+Cargando.envolverGlobal("exportarWord", "Generando Word...", true);

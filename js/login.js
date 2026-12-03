@@ -1,3 +1,4 @@
+window.Cargando = window.Cargando || { mostrar() {}, ocultar() {}, texto() {}, envolverGlobal() {} };
 /* ================================================
    FUNCIONES — login.html
    Código movido tal cual desde el <script> en línea del HTML.
@@ -55,6 +56,7 @@ window.iniciarSesion = async function () {
   btn.disabled = true;
   btn.classList.add("loading");
   btn.querySelector(".btn-text").textContent = "Verificando...";
+  Cargando.mostrar("Verificando credenciales...", true);
 
   try {
     // ── 1. Firebase Auth verifica la contraseña (nunca llega a tu código) ──
@@ -66,6 +68,7 @@ window.iniciarSesion = async function () {
     if (!snap.exists()) {
       showError("Usuario no encontrado en el sistema");
       await auth.signOut();
+      Cargando.ocultar();
       return;
     }
 
@@ -74,6 +77,7 @@ window.iniciarSesion = async function () {
     if (data.activo === false) {
       showError("Usuario desactivado. Contacta al administrador.");
       await auth.signOut();
+      Cargando.ocultar();
       return;
     }
 
@@ -104,6 +108,7 @@ window.iniciarSesion = async function () {
       "auth/user-disabled"            : "Usuario desactivado.",
     };
     showError(errores[err.code] || "Error: " + err.message);
+    Cargando.ocultar();
 
     btn.disabled = false;
     btn.classList.remove("loading");

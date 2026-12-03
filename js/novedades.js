@@ -1,3 +1,4 @@
+window.Cargando = window.Cargando || { mostrar() {}, ocultar() {}, texto() {}, envolverGlobal() {} };
 /* ================================================
    FUNCIONES — novedades.html
    Código movido tal cual desde el <script> en línea del HTML.
@@ -361,6 +362,10 @@ window.guardarNovedad = async function () {
 let todasLasNovedades = [];
 
 async function cargarNovedades() {
+  Cargando.mostrar("Cargando novedades...");
+  try { await cargarNovedadesInterno(); } finally { Cargando.ocultar(); }
+}
+async function cargarNovedadesInterno() {
   const el = document.getElementById("listaNovedades");
   el.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>`;
   document.getElementById("detalleNovedad").innerHTML = "";
@@ -1353,3 +1358,13 @@ function showToast(msg, type) {
   t.className = `toast ${type} show`;
   setTimeout(() => t.classList.remove("show"), 3500);
 }
+
+/* ── Animación de carga (cargando.js) ── */
+Cargando.envolverGlobal("guardarNovedad", "Guardando novedad...");
+Cargando.envolverGlobal("guardarEdicion", "Guardando cambios...");
+Cargando.envolverGlobal("eliminarNovedad", "Eliminando novedad...");
+Cargando.envolverGlobal("buscarParaReubicar", "Buscando novedades...");
+Cargando.envolverGlobal("confirmarReubicacion", "Reubicando novedades...");
+Cargando.envolverGlobal("exportarPDFUno", "Generando PDF...", true);
+Cargando.envolverGlobal("exportarTodosPDF", "Generando PDF...", true);
+Cargando.envolverGlobal("exportarExcel", "Generando Excel...", true);

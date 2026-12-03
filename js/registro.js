@@ -1,3 +1,4 @@
+window.Cargando = window.Cargando || { mostrar() {}, ocultar() {}, texto() {}, envolverGlobal() {} };
 /* ================================================
    FUNCIONES — registro.html
    Código movido tal cual desde el <script> en línea del HTML.
@@ -45,6 +46,8 @@
    }
    
    // ── Leer en tiempo real desde Firestore ──
+   let primeraCarga = true;
+   Cargando.mostrar("Cargando registros...");
    onSnapshot(
      query(col, orderBy("timestamp", "desc")),
      (snap) => {
@@ -53,9 +56,11 @@
          ...d.data({ serverTimestamps: "estimate" }),
        }));
        pintarTabla();
+       if (primeraCarga) { primeraCarga = false; Cargando.ocultar(); }
      },
      (err) => {
        console.error(err);
+       if (primeraCarga) { primeraCarga = false; Cargando.ocultar(); }
        alert("Error leyendo Firestore: " + err.message);
      }
    );
@@ -85,6 +90,7 @@
      if (!sesion?.permisos?.acciones?.eliminar)
        return alert("No tienes permiso para: eliminar");
      if (!confirm("¿Seguro que deseas borrar TODO el historial?")) return;
+     Cargando.mostrar("Borrando historial...");
      try {
        const snap = await getDocs(col);
        let batch = writeBatch(db);
@@ -97,6 +103,8 @@
      } catch (e) {
        console.error(e);
        alert("No se pudo borrar: " + e.message);
+     } finally {
+       Cargando.ocultar();
      }
    });
    

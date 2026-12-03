@@ -1,3 +1,4 @@
+window.Cargando = window.Cargando || { mostrar() {}, ocultar() {}, texto() {}, envolverGlobal() {} };
 /* ================================================
    FUNCIONES — admin.html
    Código movido tal cual desde el <script> en línea del HTML.
@@ -535,3 +536,13 @@ function showToast(msg, type) {
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") cerrarModal();
 });
+
+/* ── Animación de carga (cargando.js) ── */
+Cargando.envolverGlobal("verificarAdmin", "Verificando clave...");
+Cargando.envolverGlobal("crearUsuario", "Creando usuario...");
+Cargando.envolverGlobal("cargarUsuarios", "Cargando usuarios...");
+Cargando.envolverGlobal("abrirEditar", "Cargando usuario...");
+Cargando.envolverGlobal("guardarEdicion", "Guardando cambios...");
+Cargando.envolverGlobal("guardarPermisos", "Guardando permisos...");
+Cargando.envolverGlobal("eliminarUsuario", "Eliminando usuario...");
+Cargando.envolverGlobal("cambiarClaveAdmin", "Actualizando clave...");
