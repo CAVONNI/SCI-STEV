@@ -25,10 +25,10 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/index.css" />
-      <link rel="stylesheet" href="css/layout.css" />
-      <script src="cargando.js"></script>
-   
-    </head>
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <script src="cargando.js"></script>
+  </head>
   <body class="has-shell">
     <div class="app-shell">
       <!-- ── BARRA LATERAL ── -->
@@ -67,80 +67,17 @@
         </div>
         <div class="app-content">
 
-    <header class="header">
-      <div class="logo">⬡ &nbsp;Reclamos CLH</div>
-      <h1>Panel <span>Principal</span></h1>
-      <p class="subtitle">Selecciona un módulo para continuar</p>
-      <div class="accent-line"></div>
-    </header>
+          <!-- ── DASHBOARD (lo pinta dashboard.js) ── -->
+          <div id="dashboard"></div>
 
-    <div class="menu-grid">
-      <a href="validar_lpn.html" class="menu-card card-lpn">
-        <span class="card-icon">🔍</span>
-        <span class="card-tag">Módulo 01</span>
-        <div class="card-title">Validar LPN</div>
-        <p class="card-desc">
-          Consulta y valida números de LPN cargando un archivo Excel.
-        </p>
-        <span class="card-arrow">Acceder →</span>
-      </a>
-      <a
-        href="guias.html"
-        class="menu-card"
-        style="--card-accent: #a78bfa; --card-border: rgba(167, 139, 250, 0.35)"
-      >
-        <span class="card-icon">📦</span>
-        <span class="card-tag">Módulo 02</span>
-        <div class="card-title">Registro de Guías</div>
-        <p class="card-desc">
-          Registra paquetes con imagen, fecha y datos del receptor.
-        </p>
-        <span class="card-arrow">Acceder →</span>
-      </a>
+          <p class="footer">Steven Realpe · control system · v1.1</p>
 
-      <a
-        href="auditoria.html"
-        class="menu-card"
-        style="--card-accent: #a78bfa; --card-border: rgba(167, 139, 250, 0.35)"
-      >
-        <span class="card-icon">🔎</span>
-        <span class="card-tag">Módulo 03</span>
-        <div class="card-title">Historial de Guias</div>
-        <p class="card-desc">
-          Historial de todos los movimientos de registros de guias.
-        </p>
-      </a>
-
-      <a href="novedades.html" class="menu-card card-lpn">
-        <span class="card-icon">🔍</span>
-        <span class="card-tag">Módulo 04</span>
-        <div class="card-title">NOVEDADES CLH</div>
-        <p class="card-desc">Consulta y registra novedades.</p>
-        <span class="card-arrow">Acceder →</span>
-      </a>
-      <a
-        href="validacionINV.html"
-        class="menu-card"
-        style="--card-accent: #a78bfa; --card-border: rgba(167, 139, 250, 0.35)"
-      >
-        <span class="card-icon">📦</span>
-        <span class="card-tag">Módulo 05</span>
-        <div class="card-title">VALIDACIÓN INV CLH</div>
-        <p class="card-desc">
-          Registra rechazados y d-baja con imagen, referencias y demas datos.
-        </p>
-        <span class="card-arrow">Acceder →</span>
-      </a>
-    </div>
-
-    <p class="footer">Steven Realpe · control system · v1.1</p>
-
-    
         </div>
       </main>
     </div>
 
     <script src="js/layout.js"></script>
     <script src="js/index.js"></script>
+    <script type="module" src="dashboard.js"></script>
   </body>
 </html>
