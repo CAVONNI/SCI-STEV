@@ -114,11 +114,7 @@ body {
 }
 
 /* ── PANEL ── */
-#adminPanel {
-  display: none;
-  width: 100%;
-  max-width: 680px;
-}
+#adminPanel { width: 100%; max-width: 760px; margin: 0 auto; } 
 .page-header {
   text-align: center;
   margin-bottom: 36px;
