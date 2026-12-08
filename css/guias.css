@@ -416,5 +416,5 @@ textarea {
 .app-content > .card {
   width: 100%;
   max-width: 720px;
-  margin: 0;
+  margin: 0 auto;
 }
