@@ -709,5 +709,5 @@ input[type="file"]::-webkit-file-upload-button:hover {
 .app-content > .card {
   width: 100%;
   max-width: 760px;
-  margin: 0;
+  margin: 0 auto;
 }
