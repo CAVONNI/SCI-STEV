@@ -131,7 +131,7 @@ select:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 3px rgba(3
 .contenedor {
   width: 100%;
   max-width: 720px;
-  margin: 0 auto;
+  margin: 0;
 }
 .contenedor h2 { text-align: left; }
 .contenedor h2::after { margin-left: 0; }

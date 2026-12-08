@@ -80,6 +80,174 @@
    let totalAnalizados = 0;
    let relojIniciado = false;
    
+   /* ── LPN (etiqueta de recepción): código de barras Code 128 ── */
+   /* ETQ-INICIO */
+   // Todo lo que está dentro de nucleoEtiqueta() y logicaFlotante() se copia
+   // tal cual a la ventana flotante, para que siga funcionando por sí sola.
+   function nucleoEtiqueta() {
+     const ETQ_TITULO = "RECEPCION";
+     const ETQ_PREFIJO = "C";
+     const C128 = (
+       "212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 " +
+       "221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 " +
+       "221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 " +
+       "212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 " +
+       "231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 " +
+       "231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 " +
+       "314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 " +
+       "112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 " +
+       "111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 " +
+       "214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 " +
+       "114131 311141 411131 211412 211214 211232"
+     ).split(" ");
+     const C128_STOP = "2331112";
+   
+     // C + DDMMAAAA + HHMM  → 1 letra + 12 dígitos
+     function codigoMinuto(d = new Date()) {
+       const p = (n) => String(n).padStart(2, "0");
+       return ETQ_PREFIJO + p(d.getDate()) + p(d.getMonth() + 1) + d.getFullYear() + p(d.getHours()) + p(d.getMinutes());
+     }
+   
+     // Anchos de barras/espacios (cadena de dígitos) de un código "letra + dígitos pares"
+     function patron128(texto) {
+       const vals = [104, texto.charCodeAt(0) - 32, 99]; // Start B, letra, cambio a Code C
+       for (let i = 1; i < texto.length; i += 2) vals.push(Number(texto.substr(i, 2)));
+       let suma = vals[0];
+       for (let i = 1; i < vals.length; i++) suma += vals[i] * i;
+       vals.push(suma % 103);
+       return vals.map((v) => C128[v]).join("") + C128_STOP;
+     }
+   
+     function svgEtiqueta(codigo) {
+       const anchos = patron128(codigo);
+       const total = [...anchos].reduce((a, n) => a + Number(n), 0);
+       const x0 = 122, ancho = 756, mod = ancho / total;
+       let x = x0, barras = "";
+       [...anchos].forEach((n, i) => {
+         const w = Number(n) * mod;
+         if (i % 2 === 0) barras += `<rect x="${x.toFixed(2)}" y="245" width="${w.toFixed(2)}" height="203"/>`;
+         x += w;
+       });
+       const fuente = `font-family="'Roboto Condensed','Arial Narrow',Arial,sans-serif" font-weight="700" stroke="#000" stroke-width="3" stroke-linejoin="round"`;
+       return `<svg class="db-etq-svg" viewBox="0 0 1080 667" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Código de barras ${codigo}">
+         <rect width="1080" height="667" fill="#fff"/>
+         <text x="36" y="140" font-size="133" textLength="266" lengthAdjust="spacingAndGlyphs" fill="#000" ${fuente}>${ETQ_TITULO}</text>
+         <g fill="#000" shape-rendering="crispEdges">${barras}</g>
+         <text x="130" y="585" font-size="140" textLength="850" lengthAdjust="spacingAndGlyphs" fill="#000" ${fuente}>${codigo}</text>
+       </svg>`;
+     }
+   
+     return { codigoMinuto, svgEtiqueta };
+   }
+   const ETQ = nucleoEtiqueta();
+   
+   // Esto corre DENTRO de la ventana flotante (es su propio programa)
+   function logicaFlotante(nucleo) {
+     const N = nucleo();
+     const el = (id) => document.getElementById(id);
+     let ult = "";
+     const tick = () => {
+       const d = new Date();
+       const c = N.codigoMinuto(d);
+       if (c !== ult) {
+         ult = c;
+         el("svg").innerHTML = N.svgEtiqueta(c);
+       }
+       el("sig").textContent = "Se actualiza en " + (60 - d.getSeconds()) + " s";
+     };
+     tick();
+     setInterval(tick, 500);
+   }
+   
+   const FLOT_CSS = `
+     html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:Inter,system-ui,Arial,sans-serif}
+     body{display:flex;flex-direction:column}
+     .lbl{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+     .lbl svg{width:100%;height:100%;display:block}
+     .sig{flex:none;text-align:center;font-size:11px;color:#6b778c;padding:3px 0 4px;border-top:1px solid #e3e8f0}
+   `;
+   
+   // Arma el contenido de la ventana flotante (sirve para PiP y para ventana normal)
+   function armarFlotante(win) {
+     const doc = win.document;
+     if (doc.getElementById("svg")) return; // ya estaba armada
+     doc.title = "LPN Caja Reclamo";
+     const f = doc.createElement("link");
+     f.rel = "stylesheet";
+     f.href = "https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&display=swap";
+     doc.head.appendChild(f);
+     const st = doc.createElement("style");
+     st.textContent = FLOT_CSS;
+     doc.head.appendChild(st);
+     doc.body.innerHTML = `<div class="lbl" id="svg"></div><div class="sig" id="sig"></div>`;
+     const sc = doc.createElement("script");
+     sc.textContent = `(${logicaFlotante.toString()})(${nucleoEtiqueta.toString()});`;
+     doc.body.appendChild(sc);
+   }
+   
+   let etqPop = null;
+   
+   // Ventana normal pequeña (sobrevive aunque cambies de sección, pero no queda siempre encima)
+   function abrirVentana() {
+     if (etqPop && !etqPop.closed) { etqPop.focus(); return; }
+     const w = 360, h = 330;
+     const x = (screen.availLeft || 0) + screen.availWidth - w - 16;
+     const y = (screen.availTop || 0) + screen.availHeight - h - 16;
+     etqPop = window.open("", "lpnFlotante", `popup=yes,width=${w},height=${h},left=${x},top=${y}`);
+     if (!etqPop) {
+       alert("El navegador bloqueó la ventana. Permite las ventanas emergentes para este sitio.");
+       return;
+     }
+     armarFlotante(etqPop);
+   }
+   
+   // Ventana flotante siempre encima (Chrome/Edge). Si no existe, usa la ventana normal.
+   async function abrirFlotante() {
+     if ("documentPictureInPicture" in window) {
+       try {
+         if (window.documentPictureInPicture.window) {
+           window.documentPictureInPicture.window.focus();
+           return;
+         }
+         const w = await window.documentPictureInPicture.requestWindow({ width: 340, height: 232 });
+         armarFlotante(w);
+         return;
+       } catch (e) {
+         console.warn("Ventana flotante no disponible, se usa ventana normal:", e);
+       }
+     }
+     abrirVentana();
+   }
+   /* ETQ-FIN */
+   
+   // Vista previa dentro del panel
+   let etqCodigo = "";
+   let etqIniciada = false;
+   
+   function pintarEtiqueta() {
+     if ($("dbEtqSvg")) $("dbEtqSvg").innerHTML = ETQ.svgEtiqueta(etqCodigo);
+     if ($("dbEtqCode")) $("dbEtqCode").textContent = etqCodigo;
+   }
+   
+   function tickEtiqueta() {
+     const d = new Date();
+     const c = ETQ.codigoMinuto(d);
+     if (c !== etqCodigo) { etqCodigo = c; pintarEtiqueta(); }
+     const n = $("dbEtqNext");
+     if (n) n.textContent = `Se actualiza en ${60 - d.getSeconds()} s`;
+   }
+   
+   function iniciarEtiqueta() {
+     if (etqIniciada) return;
+     etqIniciada = true;
+     $("dbEtqAbrir").addEventListener("click", abrirFlotante);
+     $("dbEtqLabel").addEventListener("click", abrirFlotante);
+     $("dbEtqVentana").addEventListener("click", abrirVentana);
+     tickEtiqueta();
+     setInterval(tickEtiqueta, 500);
+     document.addEventListener("visibilitychange", tickEtiqueta);
+   }
+   
    /* ── Montaje ── */
    function montar() {
      const host = $("dashboard");
@@ -110,7 +278,22 @@
            <button class="db-btn" id="dbRefrescar" type="button">↻ Actualizar</button>
          </div>
        </div>
-       <div class="db-kpis" id="dbKpis"></div>
+       <div class="db-card db-etq">
+            <button type="button" class="db-etq-label" id="dbEtqLabel" title="Abrir LPN flotante" aria-label="Abrir LPN flotante">
+              <div id="dbEtqSvg"></div>
+            </button>
+            <div class="db-etq-info">
+              <h3>LPN CAJA RECLAMO</h3>
+              <div class="db-etq-code" id="dbEtqCode">—</div>
+              <p class="db-etq-help">LPN <b>Caja de Reclamos - WMS</b>. Cambia cada minuto y se puede escanear directo desde la pantalla.</p>
+              <div class="db-etq-next" id="dbEtqNext"></div>
+              <div class="db-etq-btns">
+                <button type="button" class="db-btn primary" id="dbEtqAbrir">⧉ LPN flotante</button>
+                <button type="button" class="db-btn" id="dbEtqVentana">Abrir como ventana</button>
+              </div>
+            </div>
+          </div>
+          <div class="db-kpis" id="dbKpis"></div>
        <div class="db-grid">
          <div class="db-card">
            <h3>Últimos 12 meses</h3>
@@ -134,6 +317,7 @@
      $("dbInforme").addEventListener("click", generarInforme);
      pintarSkeleton();
      iniciarReloj(primerNombre);
+     iniciarEtiqueta();
      return true;
    }
    
