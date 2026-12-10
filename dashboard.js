@@ -64,7 +64,7 @@
    const fmt = (n, dec = 0) =>
      new Intl.NumberFormat("es-CO", { maximumFractionDigits: dec }).format(n);
    const esc = (s) =>
-     String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[c]));
+     String(s ?? "").replace(/[&<>"']/g, (C) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[C]));
    const keyDe = (d) => d.getFullYear() * 12 + d.getMonth();
    const nombreMes = (k) => `${MESES[((k % 12) + 12) % 12]} ${Math.floor(k / 12)}`;
    const diasDelMes = (k) => new Date(Math.floor(k / 12), (k % 12) + 1, 0).getDate();
@@ -86,7 +86,7 @@
    // tal cual a la ventana flotante, para que siga funcionando por sí sola.
    function nucleoEtiqueta() {
      const ETQ_TITULO = "RECEPCION";
-     const ETQ_PREFIJO = "C";
+     const ETQ_PREFIJO = "R";
      const C128 = (
        "212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 " +
        "221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 " +
@@ -103,10 +103,30 @@
      const C128_STOP = "2331112";
    
      // C + DDMMAAAA + HHMM  → 1 letra + 12 dígitos
-     function codigoMinuto(d = new Date()) {
-       const p = (n) => String(n).padStart(2, "0");
-       return ETQ_PREFIJO + p(d.getDate()) + p(d.getMonth() + 1) + d.getFullYear() + p(d.getHours()) + p(d.getMinutes());
-     }
+      // Cada código dura CICLO_MS. Se guarda el momento exacto en que se generó
+    // y se comparte entre el panel y la ventana flotante.
+    const CICLO_MS = 10000;
+    const CLAVE_ANCLA = "lpnAnclaCodigo";
+    let anclaLocal = 0;
+
+    function anclaVigente() {
+      const ahora = Date.now();
+      let a = anclaLocal;
+      try { a = Number(localStorage.getItem(CLAVE_ANCLA)) || a; } catch (_) {}
+      if (!a || a > ahora || ahora - a >= CICLO_MS) {
+        a = ahora;
+        try { localStorage.setItem(CLAVE_ANCLA, String(a)); } catch (_) {}
+      }
+      anclaLocal = a;
+      return a;
+    }
+
+    // R + DDMMAA + HHMMSS (segundos exactos del momento de generación)
+    function codigoMinuto(d = new Date()) {
+      const p = (n) => String(n).padStart(2, "0");
+      return ETQ_PREFIJO + p(d.getDate()) + p(d.getMonth() + 1) + p(d.getFullYear() % 100) +
+        p(d.getHours()) + p(d.getMinutes()) + p(d.getSeconds());
+    }
    
      // Anchos de barras/espacios (cadena de dígitos) de un código "letra + dígitos pares"
      function patron128(texto) {
@@ -137,7 +157,7 @@
        </svg>`;
      }
    
-     return { codigoMinuto, svgEtiqueta };
+     return { codigoMinuto, svgEtiqueta, anclaVigente, CICLO_MS };
    }
    const ETQ = nucleoEtiqueta();
    
@@ -147,14 +167,14 @@
      const el = (id) => document.getElementById(id);
      let ult = "";
      const tick = () => {
-       const d = new Date();
-       const c = N.codigoMinuto(d);
-       if (c !== ult) {
-         ult = c;
-         el("svg").innerHTML = N.svgEtiqueta(c);
-       }
-       el("sig").textContent = "Se actualiza en " + (60 - d.getSeconds()) + " s";
-     };
+      const a = N.anclaVigente();
+      const c = N.codigoMinuto(new Date(a));
+      if (c !== ult) {
+        ult = c;
+        el("svg").innerHTML = N.svgEtiqueta(c);
+      }
+      el("sig").textContent = "Se actualiza en " + Math.max(0, Math.ceil((N.CICLO_MS - (Date.now() - a)) / 1000)) + " s";
+    };
      tick();
      setInterval(tick, 500);
    }
@@ -230,12 +250,12 @@
    }
    
    function tickEtiqueta() {
-     const d = new Date();
-     const c = ETQ.codigoMinuto(d);
-     if (c !== etqCodigo) { etqCodigo = c; pintarEtiqueta(); }
-     const n = $("dbEtqNext");
-     if (n) n.textContent = `Se actualiza en ${60 - d.getSeconds()} s`;
-   }
+    const a = ETQ.anclaVigente();
+    const c = ETQ.codigoMinuto(new Date(a));
+    if (c !== etqCodigo) { etqCodigo = c; pintarEtiqueta(); }
+    const n = $("dbEtqNext");
+    if (n) n.textContent = `Se actualiza en ${Math.max(0, Math.ceil((ETQ.CICLO_MS - (Date.now() - a)) / 1000))} s`;
+  }
    
    function iniciarEtiqueta() {
      if (etqIniciada) return;
